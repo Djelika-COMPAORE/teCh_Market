@@ -1,0 +1,28 @@
+﻿@model eCommerce2.Models.Produit
+
+@{
+    ViewBag.Title = "Supprimer";
+}
+
+<h2>Choisir le produit à supprimer</h2>
+
+<div class="panel panel-success">
+    <div class="panel-heading">
+        <h3 class="panel-title">Afficher les détails du produit</h3>
+    </div>
+    <div class="panel-body">
+        <p>@Html.DisplayFor(Model => Model.NomProduit)</p>
+        <p>@Html.DisplayFor(Model => Model.Description)</p>
+        <p>@Html.DisplayFor(Model => Model.Quantite)</p>
+        <p>@Html.DisplayFor(Model => Model.Prix)</p>
+    </div>
+</div>
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <button class="btn btn-primary" type="submit" value="Spprimer"> Supprimer</button>
+    <button class="btn btn-danger" type="button" onclick="location.href='@Url.Action("ListeSuppression","Produit")'">Revenir à la liste des produits</button>
+}
+
+
+

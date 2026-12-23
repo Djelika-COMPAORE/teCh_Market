@@ -1,0 +1,36 @@
+﻿
+@model List<eCommerce2.Models.Produit>
+@{
+    ViewBag.Title = "Mon panier";
+}
+
+<h2>Mon panier</h2>
+
+@if (Model.Count == 0)
+{
+    <p>Votre panier est vide.</p>
+}
+else
+{
+    <table class="table">
+        <tr>
+            <th>Produit</th>
+            <th>Description</th>
+            <th>Quantite</th>
+            <th>Prix</th>
+        </tr>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.NomProduit</td>
+                <td>@p.Description</td>
+                <td>@p.Quantite</td>
+                <td>@p.Prix</td>
+                <td>@Html.ActionLink("Retirer", "RetirerDuPanier", new { id = p.IdProduit })</td>
+            </tr>
+        }
+    </table>
+    <h4>Total : @Model.Sum(p => p.Prix)</h4>
+}
+
+<a class="btn btn-default" href="~/Produit/ListeProduit">Continuer mes achats</a>
